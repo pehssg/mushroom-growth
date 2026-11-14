@@ -1,0 +1,1 @@
+학습한 YOLO11-seg 모델(best.onnx)을 cap_seg.onnx 이름으로 이 폴더에 넣으세요.

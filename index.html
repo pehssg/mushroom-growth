@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>느타리 갓 측정</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍄</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="growth.css">
+  <style>
+    /* 단독 실행용 페이지 배경 (탭으로 합칠 때는 이 블록 대신 기존 앱 배경 사용) */
+    :root { color-scheme: light dark; --page-bg: #E8ECE6; }
+    @media (prefers-color-scheme: dark) { :root { --page-bg: #131917; } }
+    html, body { margin: 0; background: var(--page-bg); }
+    body { padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
+  </style>
+</head>
+<body>
+  <main id="growth-root"></main>
+
+  <!-- 모델 실행(ONNX)과 데이터셋 압축 라이브러리 -->
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.19.2/dist/ort.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+  <!-- 모델 경로 등 바꿀 값이 있으면 여기서 지정 (생략 가능) -->
+  <script>
+    window.GM_CONFIG = {
+      modelUrl: './models/cap_seg.onnx'
+    };
+  </script>
+  <script src="growth-core.js"></script>
+  <script src="growth.js"></script>
+  <script>GrowthModule.mount(document.getElementById('growth-root'));</script>
+</body>
+</html>
