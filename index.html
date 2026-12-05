@@ -15,9 +15,15 @@
     @media (prefers-color-scheme: dark) { :root { --page-bg: #131917; } }
     html, body { margin: 0; background: var(--page-bg); }
     body { padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
+    .back-link { display: block; max-width: 1120px; margin: 0 auto; padding: 12px 16px 0; box-sizing: border-box;
+      font: 500 0.875rem/1.4 'IBM Plex Sans KR', 'Apple SD Gothic Neo', sans-serif; color: #55625D; text-decoration: none; }
+    .back-link:hover, .back-link:focus-visible { color: #1E2925; text-decoration: underline; }
+    @media (prefers-color-scheme: dark) { .back-link { color: #9AA8A1; } .back-link:hover { color: #E3E9E4; } }
   </style>
 </head>
 <body>
+  <!-- 병해진단 앱으로 돌아가기 (탭으로 합치면 이 줄 삭제) -->
+  <a class="back-link" href="https://pehssg.github.io/mushroom-diagnosis/">‹ 병해진단으로 이동</a>
   <main id="growth-root"></main>
 
   <!-- 모델 실행(ONNX)과 데이터셋 압축 라이브러리 -->
